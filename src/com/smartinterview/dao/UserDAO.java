@@ -2,27 +2,30 @@ package com.smartinterview.dao;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.Statement;
 
 import com.smartinterview.config.DBConnection;
-import com.smartinterview.model.User;
+import com.smartinterview.model.Question;
 
-public class UserDAO {
+public class QuestionDAO {
 
-    public boolean addUser(User user) {
+    public boolean addQuestion(Question question) {
 
-        String sql = "INSERT INTO users(full_name, email, password, role) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO questions(category, topic, question, option1, option2, option3, option4, correct_answer) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
         try {
+
             Connection con = DBConnection.getConnection();
 
             PreparedStatement ps = con.prepareStatement(sql);
 
-            ps.setString(1, user.getFullName());
-            ps.setString(2, user.getEmail());
-            ps.setString(3, user.getPassword());
-            ps.setString(4, user.getRole());
+            ps.setString(1, question.getCategory());
+            ps.setString(2, question.getTopic());
+            ps.setString(3, question.getQuestion());
+            ps.setString(4, question.getOption1());
+            ps.setString(5, question.getOption2());
+            ps.setString(6, question.getOption3());
+            ps.setString(7, question.getOption4());
+            ps.setString(8, question.getCorrectAnswer());
 
             int rows = ps.executeUpdate();
 
@@ -33,67 +36,4 @@ public class UserDAO {
             return false;
         }
     }
-    public void viewUsers()
-     {
-
-    String sql = "SELECT * FROM users";
-
-    try {
-
-        Connection con = DBConnection.getConnection();
-        Statement stmt = con.createStatement();
-
-        ResultSet rs = stmt.executeQuery(sql);
-
-        System.out.println("\n------ USERS ------");
-
-        while (rs.next()) {
-
-            System.out.println(
-                    rs.getInt("user_id") + " | " +
-                    rs.getString("full_name") + " | " +
-                    rs.getString("email") + " | " +
-                    rs.getString("role")
-            );
-
-        }
-
-    } catch (Exception e) {
-        e.printStackTrace();
-    }
-
-}
-public User login(String email, String password){
-
-    String sql = "SELECT * FROM users WHERE email = ? AND password = ?";
-
-    try {
-
-        Connection con = DBConnection.getConnection();
-        PreparedStatement ps = con.prepareStatement(sql);
-
-        ps.setString(1, email);
-        ps.setString(2, password);
-
-        ResultSet rs = ps.executeQuery();
-
-        if (rs.next()) {
-
-            User user = new User();
-
-            user.setUserId(rs.getInt("user_id"));
-            user.setFullName(rs.getString("full_name"));
-            user.setEmail(rs.getString("email"));
-            user.setPassword(rs.getString("password"));
-            user.setRole(rs.getString("role"));
-
-            return user;
-        }
-
-    } catch (Exception e) {
-        e.printStackTrace();
-    }
-
-    return null;
-}
 }
