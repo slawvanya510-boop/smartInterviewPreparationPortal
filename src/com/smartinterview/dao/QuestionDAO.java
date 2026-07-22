@@ -118,4 +118,43 @@ public boolean updateQuestion(Question question) {
         return false;
     }
 }
+public java.util.List<Question> getQuestionsByCategory(String category) {
+
+    java.util.List<Question> questions = new java.util.ArrayList<>();
+
+    String sql = "SELECT * FROM questions WHERE category = ?";
+
+    try {
+
+        Connection con = DBConnection.getConnection();
+
+        PreparedStatement ps = con.prepareStatement(sql);
+
+        ps.setString(1, category);
+
+        ResultSet rs = ps.executeQuery();
+
+        while (rs.next()) {
+
+            Question question = new Question();
+
+            question.setQuestionId(rs.getInt("question_id"));
+            question.setCategory(rs.getString("category"));
+            question.setTopic(rs.getString("topic"));
+            question.setQuestion(rs.getString("question"));
+            question.setOption1(rs.getString("option1"));
+            question.setOption2(rs.getString("option2"));
+            question.setOption3(rs.getString("option3"));
+            question.setOption4(rs.getString("option4"));
+            question.setCorrectAnswer(rs.getString("correct_answer"));
+
+            questions.add(question);
+        }
+
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+
+    return questions;
+}
 }
