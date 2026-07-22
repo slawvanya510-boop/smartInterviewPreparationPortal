@@ -73,7 +73,7 @@ public class Main {
 
     UserDAO dao3 = new UserDAO();
 
-    User loggedInUser = dao3.login(email, password);
+    User loggedInUser = dao3.loginUser(email, password);
 
     if (loggedInUser != null) {
         System.out.println("\nLogin Successful!");

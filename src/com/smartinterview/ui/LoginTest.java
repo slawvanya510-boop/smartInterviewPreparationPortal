@@ -19,7 +19,7 @@ public class LoginTest {
 
         UserDAO dao = new UserDAO();
 
-        User user = dao.login(email, password);
+        User user = dao.loginUser(email, password);
 
         if (user != null) {
             System.out.println("\nLogin Successful!");
