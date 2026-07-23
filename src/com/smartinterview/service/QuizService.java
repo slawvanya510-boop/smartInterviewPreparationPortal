@@ -5,6 +5,8 @@ import java.util.Scanner;
 
 import com.smartinterview.dao.QuestionDAO;
 import com.smartinterview.model.Question;
+import com.smartinterview.dao.QuizResultDAO;
+import com.smartinterview.model.QuizResult;
 
 public class QuizService {
 
@@ -70,6 +72,23 @@ public class QuizService {
         System.out.println("Quiz Completed!");
         System.out.println("Your Score : " + score + " / " + questions.size());
 
+        double percentage = ((double) score / questions.size()) * 100;
+
+QuizResult result = new QuizResult();
+
+result.setUserId(1);   // Temporary user id
+result.setCategory(category);
+result.setScore(score);
+result.setTotalQuestions(questions.size());
+result.setPercentage(percentage);
+
+QuizResultDAO resultDAO = new QuizResultDAO();
+
+if (resultDAO.saveQuizResult(result)) {
+    System.out.println("Quiz Result Saved Successfully!");
+} else {
+    System.out.println("Failed to Save Quiz Result!");
+}
         sc.close();
     }
 }
