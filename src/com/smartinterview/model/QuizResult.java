@@ -11,6 +11,7 @@ public class QuizResult {
     private int totalQuestions;
     private double percentage;
     private Timestamp attemptDate;
+    private String badge;
 
     public QuizResult() {
     }
@@ -69,5 +70,13 @@ public class QuizResult {
 
     public void setAttemptDate(Timestamp attemptDate) {
         this.attemptDate = attemptDate;
+    }
+
+    public String getBadge() {
+        return badge;
+    }
+
+    public void setBadge(String badge) {
+        this.badge = badge;
     }
 }

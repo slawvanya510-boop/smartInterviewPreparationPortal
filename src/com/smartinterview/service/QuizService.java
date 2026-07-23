@@ -8,6 +8,8 @@ import com.smartinterview.model.Question;
 import com.smartinterview.dao.QuizResultDAO;
 import com.smartinterview.model.QuizResult;
 
+import com.smartinterview.dao.BadgeDAO;
+
 public class QuizService {
 
     private QuestionDAO dao = new QuestionDAO();
@@ -71,8 +73,13 @@ public class QuizService {
         System.out.println("\n========================");
         System.out.println("Quiz Completed!");
         System.out.println("Your Score : " + score + " / " + questions.size());
-
         double percentage = ((double) score / questions.size()) * 100;
+
+        BadgeDAO badgeDAO = new BadgeDAO();
+        String badge = badgeDAO.getBadge(category, percentage);
+        System.out.println("Percentage : " + percentage + "%");
+        System.out.println("Badge Earned : " + badge);
+
 
 QuizResult result = new QuizResult();
 
@@ -81,6 +88,7 @@ result.setCategory(category);
 result.setScore(score);
 result.setTotalQuestions(questions.size());
 result.setPercentage(percentage);
+result.setBadge(badge);
 
 QuizResultDAO resultDAO = new QuizResultDAO();
 

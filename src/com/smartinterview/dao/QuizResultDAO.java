@@ -10,7 +10,7 @@ public class QuizResultDAO {
 
     public boolean saveQuizResult(QuizResult result) {
 
-        String sql = "INSERT INTO quiz_results(user_id, category, score, total_questions, percentage) VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO quiz_results(user_id, category, score, total_questions, percentage, badge) VALUES (?, ?, ?, ?, ?, ?)";
 
         try {
 
@@ -23,6 +23,7 @@ public class QuizResultDAO {
             ps.setInt(3, result.getScore());
             ps.setInt(4, result.getTotalQuestions());
             ps.setDouble(5, result.getPercentage());
+            ps.setString(6, result.getBadge());
 
             int rows = ps.executeUpdate();
 
