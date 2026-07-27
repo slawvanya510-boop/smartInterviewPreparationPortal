@@ -24,7 +24,7 @@ public class StartQuizTest {
 
         QuizService service = new QuizService();
 
-        service.startQuiz(category);
+        service.startQuiz(5, category);
 
         sc.close();
     }

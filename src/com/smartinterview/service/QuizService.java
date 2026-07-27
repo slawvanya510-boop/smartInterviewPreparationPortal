@@ -14,7 +14,7 @@ public class QuizService {
 
     private QuestionDAO dao = new QuestionDAO();
 
-    public void startQuiz(String category) {
+   public void startQuiz(int userId, String category) {
 
         List<Question> questions = dao.getQuestionsByCategory(category);
 
@@ -22,7 +22,7 @@ public class QuizService {
             System.out.println("No Questions Available!");
             return;
         }
-
+        @SuppressWarnings("resource")
         Scanner sc = new Scanner(System.in);
 
         int score = 0;
@@ -83,7 +83,7 @@ public class QuizService {
 
 QuizResult result = new QuizResult();
 
-result.setUserId(1);   // Temporary user id
+result.setUserId(userId);
 result.setCategory(category);
 result.setScore(score);
 result.setTotalQuestions(questions.size());
@@ -97,6 +97,6 @@ if (resultDAO.saveQuizResult(result)) {
 } else {
     System.out.println("Failed to Save Quiz Result!");
 }
-        sc.close();
+        //sc.close();
     }
 }
